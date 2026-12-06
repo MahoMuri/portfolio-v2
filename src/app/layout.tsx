@@ -20,8 +20,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "MahoMuri",
-	description: "Made with love.",
+	title: "Paolo Santos — Front-end developer",
+	description:
+		"Front-end developer in the Philippines building fast, accessible interfaces with React, TypeScript and Tailwind CSS.",
 };
 
 export default function RootLayout({
@@ -32,6 +33,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
+				suppressHydrationWarning
 				className={`${poppins.variable} ${ibmPlexMono.variable} antialiased`}
 			>
 				<ThemeProvider

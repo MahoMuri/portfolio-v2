@@ -43,6 +43,7 @@
 	--color-react: var(--react);
 	--color-tailwind: var(--tailwind);
 	--color-nodejs: var(--nodejs);
+	--color-supabase: var(--supabase);
 	--radius-sm: calc(var(--radius) - 4px);
 	--radius-md: calc(var(--radius) - 2px);
 	--radius-lg: var(--radius);
@@ -90,6 +91,7 @@
 	--react: oklch(0.8343 0.1167 217.91);
 	--tailwind: oklch(0.751 0.1398 233.18);
 	--nodejs: oklch(0.64 0.1318 139.36);
+	--supabase: oklch(76.2% 0.154 159.4);
 }
 
 .dark {
@@ -158,4 +160,148 @@
 	h4 {
 		@apply scroll-m-20 text-xl font-semibold tracking-tight;
 	}
+}
+
+/* ---------------------------------------------------------------------------
+   Motion tokens: one named curve per job, so every animation on the page draws
+   from the same small set instead of carrying its own literal.
+     --ease-arrive  decelerating — for anything that has to land exactly
+     --ease-settle  a touch of overshoot — for anything that arrives freely
+   The overscroll release is no longer a curve at all: it is a Framer Motion
+   spring in overscroll-spring.tsx.
+--------------------------------------------------------------------------- */
+@theme {
+	--ease-arrive: cubic-bezier(0.22, 1, 0.36, 1);
+	--ease-settle: cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+/* ---------------------------------------------------------------------------
+   Hero entrance. Mobile is the default, and the hero is a stack there: the copy
+   slides in from the left — a short 1.5rem move that settles by 1.2s. From lg
+   the two-column layout reads as an open book instead, so the portrait and the
+   copy sweep in from their own sides on the slower, more staged rhythm.
+
+   The copy travels through a horizontal `overflow-clip` mask at every width, so
+   it has to land exactly and decelerates into place; only the portrait's
+   vertical rise is free to overshoot, because nothing clips that axis.
+
+   All of it is `motion-safe:` only, so a reduced-motion visitor gets the
+   finished hero immediately and with no JS.
+--------------------------------------------------------------------------- */
+@theme {
+	--animate-hero-rule: hero-rule 900ms var(--ease-arrive) both;
+	--animate-hero-rise-portrait: hero-rise 640ms var(--ease-settle) 120ms both;
+	--animate-hero-slide-copy: hero-slide-in 1200ms var(--ease-arrive) 400ms
+		both;
+	--animate-hero-radius: hero-radius 640ms var(--ease-settle) 560ms both;
+	--animate-hero-portrait: hero-portrait 1000ms var(--ease-arrive) 1200ms both;
+	--animate-hero-copy: hero-copy 1000ms var(--ease-arrive) 1200ms both;
+	--animate-hero-radius-wide: hero-radius 1000ms var(--ease-arrive) 2200ms
+		both;
+}
+
+/* The vertical entrance, kept for the portrait. Opacity crosses the low range
+   inside the first third, so nothing lingers as a ghost below the 0.2
+   threshold. */
+@keyframes hero-rise {
+	from {
+		opacity: 0;
+		transform: translateY(1.5rem);
+	}
+
+	33% {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* The copy's mobile entrance: the same fade, rotated onto the horizontal axis
+   so it slides in from the left. Opacity crosses the low range inside the first
+   third, so nothing lingers as a ghost below the 0.2 threshold. */
+@keyframes hero-slide-in {
+	from {
+		opacity: 0;
+		transform: translateX(-1.5rem);
+	}
+
+	33% {
+		opacity: 1;
+	}
+
+	to {
+		opacity: 1;
+		transform: none;
+	}
+}
+
+/* Grows out of its own top-left corner: upwards for the vertical hairline from
+   lg up, rightwards for the horizontal one below that. */
+@keyframes hero-rule {
+	from {
+		transform: scale(0);
+	}
+
+	to {
+		transform: scale(1);
+	}
+}
+
+@keyframes hero-portrait {
+	from {
+		opacity: 0;
+		transform: translateX(100%);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+@keyframes hero-copy {
+	from {
+		opacity: 0;
+		transform: translateX(-100%);
+	}
+
+	to {
+		opacity: 1;
+		transform: translateX(0);
+	}
+}
+
+/* --radius is a runtime custom property, so the reveal still tracks the themed
+   radius. It is the same value as --radius-xl; the expression is used because
+   --radius-xl comes from an `@theme inline` block and is not emitted as a
+   custom property. */
+@keyframes hero-radius {
+	from {
+		border-radius: 0;
+	}
+
+	to {
+		border-radius: calc(var(--radius) + 4px);
+	}
+}
+
+/* Anchor jumps from the navbar and the hero CTA scroll smoothly, unless the
+   visitor has asked for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+	html {
+		scroll-behavior: smooth;
+	}
+}
+
+/* ---------------------------------------------------------------------------
+   Overscroll. Only the browser's own behaviour is switched off here, and only
+   once the script has confirmed it is the one driving the gesture — a coarse
+   pointer, and no reduced-motion preference. The rubber band itself is a Framer
+   Motion spring on the motion value inside overscroll-spring.tsx.
+--------------------------------------------------------------------------- */
+html[data-overscroll="spring"] {
+	overscroll-behavior-y: none;
 }
