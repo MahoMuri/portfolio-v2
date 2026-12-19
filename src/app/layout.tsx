@@ -1,5 +1,6 @@
 import { Navbar } from "@/components/navbar";
 import { ThemeProvider } from "@/components/theme-provider";
+import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import { IBM_Plex_Mono, Poppins } from "next/font/google";
 import "./globals.css";
@@ -43,6 +44,7 @@ export default function RootLayout({
 				>
 					<Navbar />
 					{children}
+					<Analytics />
 				</ThemeProvider>
 			</body>
 		</html>
