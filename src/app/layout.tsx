@@ -4,6 +4,11 @@ import type { Metadata } from "next";
 import { IBM_Plex_Mono, Poppins } from "next/font/google";
 import "./globals.css";
 
+// @next-codemod-ignore Cache Components adoption: this segment temporarily allows blocking.
+// Remove this opt-out after verifying the segment passes validation without it.
+// See: https://nextjs.org/docs/app/guides/migrating-to-cache-components
+export const instant = false;
+
 const poppins = Poppins({
 	variable: "--font-poppins",
 	weight: ["100", "200", "300", "400", "500", "600", "700"],
@@ -15,8 +20,9 @@ const ibmPlexMono = IBM_Plex_Mono({
 });
 
 export const metadata: Metadata = {
-	title: "MahoMuri",
-	description: "Made with love.",
+	title: "Paolo Santos — Front-end developer",
+	description:
+		"Front-end developer in the Philippines building fast, accessible interfaces with React, TypeScript and Tailwind CSS.",
 };
 
 export default function RootLayout({
@@ -27,6 +33,7 @@ export default function RootLayout({
 	return (
 		<html lang="en" suppressHydrationWarning>
 			<body
+				suppressHydrationWarning
 				className={`${poppins.variable} ${ibmPlexMono.variable} antialiased`}
 			>
 				<ThemeProvider

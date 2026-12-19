@@ -97,7 +97,6 @@ const SplitText: React.FC<SplitTextProps> = ({
 							letterIndex;
 
 						return (
-							// @ts-expect-error children prop works, probably a false positive?
 							<animated.span
 								key={index}
 								style={
