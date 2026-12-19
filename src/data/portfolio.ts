@@ -59,7 +59,7 @@ export interface About {
 }
 
 export const about: About = {
-	intro: "Hi, I'm Paolo — a software developer at Samsung Electronics Philippines and open-source maintainer based in Angono, Philippines, where I help grow the OSSPH developer community.",
+	intro: "Hi, I'm Paolo — a front-end developer at Samsung Electronics Philippines and open-source maintainer based in Angono, Philippines, where I help grow the OSSPH developer community.",
 	paragraphs: [
 		"I build full-stack TypeScript apps with Next.js, React, Prisma, and Supabase, and I get a kick out of optimizing everything I touch — from database schemas down to PC hardware.",
 		"Away from it, you'll usually find me experimenting with game mods or unwinding in games like League of Legends, Valorant, Warframe and Minecraft.",
